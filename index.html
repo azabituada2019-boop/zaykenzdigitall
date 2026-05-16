@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zay | Content Creator & Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-neon: #ff0055;
+            --secondary-neon: #00ffcc;
+            --bg-overlay: rgba(10, 10, 12, 0.65);
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            
+            /* Warna Brand Sosial Media */
+            --instagram-color: #e1306c;
+            --tiktok-color: #00f2fe;
+            --whatsapp-color: #25d366;
+            --email-color: #ea4335;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #030305;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 30px 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Canvas untuk Bintang Jatuh Realistis - Responsif Mengikuti Viewport */
+        #shooting-stars-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Animated Nebula Background Layer */
+        .nebula-bg {
+            position: fixed;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 120%;
+            background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: -3;
+            animation: nebulaMovement 40s linear infinite alternate;
+            transform-origin: center;
+            transition: background 0.5s ease;
+        }
+
+        @keyframes nebulaMovement {
+            0% { transform: scale(1) translate(0, 0) rotate(0deg); }
+            50% { transform: scale(1.06) translate(-1%, 1%) rotate(1deg); }
+            100% { transform: scale(1.02) translate(1%, -0.5%) rotate(-0.5deg); }
+        }
+
+        /* Overlay Efek Bintang Kelap-Kelip Pasif */
+        .stars-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                              radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px);
+            background-size: 550px 550px, 350px 350px;
+            background-position: 0 0, 40px 60px;
+            z-index: -2;
+            opacity: 0.4;
+            animation: starTwinkle 8s linear infinite;
+        }
+
+        @keyframes starTwinkle {
+            0% { opacity: 0.3; transform: translateY(0); }
+            50% { opacity: 0.6; }
+            100% { opacity: 0.3; transform: translateY(-15px); }
+        }
+
+        /* Main Container - Stabil Secara Responsif */
+        .container {
+            width: 100%;
+            max-width: 450px; /* Ukuran ideal standar linktree internasional */
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 35px 20px 25px 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.5);
+            position: relative;
+            z-index: 10;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        /* Admin Trigger Button */
+        .admin-trigger {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            font-size: 1.2rem;
+            padding: 5px;
+            transition: color 0.3s;
+        }
+        .admin-trigger:hover { color: var(--secondary-neon); }
+
+        /* Profile Section */
+        .profile-img {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-neon);
+            object-fit: cover;
+            margin-bottom: 15px;
+            box-shadow: 0 0 15px var(--primary-neon);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.7rem;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+            color: #fff;
+            text-shadow: 0 0 8px var(--primary-neon);
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            color: var(--secondary-neon);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+            font-weight: 600;
+        }
+
+        .bio-text {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #e0e0e0;
+            margin-bottom: 25px;
+            padding: 0 5px;
+            text-align: center;
+        }
+
+        /* Social Icons */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .social-icons a {
+            color: #fff;
+            font-size: 1.25rem;
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        /* Hover Effect Menyesuaikan Identitas Unik Sosial Media */
+        .social-icons a#lnk-ig:hover {
+            background: var(--instagram-color);
+            border-color: var(--instagram-color);
+            box-shadow: 0 0 15px var(--instagram-color);
+            transform: translateY(-4px);
+        }
+
+        .social-icons a#lnk-tt:hover {
+            background: #000000;
+            border-color: var(--tiktok-color);
+            box-shadow: -2px -2px 10px #fe2c55, 2px 2px 10px var(--tiktok-color);
+            color: #fff;
+            transform: translateY(-4px);
+        }
+
+        .social-icons a#lnk-wa:hover {
+            background: var(--whatsapp-color);
+            border-color: var(--whatsapp-color);
+            box-shadow: 0 0 15px var(--whatsapp-color);
+            transform: translateY(-4px);
+        }
+
+        .social-icons a#lnk-mail:hover {
+            background: var(--email-color);
+            border-color: var(--email-color);
+            box-shadow: 0 0 15px var(--email-color);
+            transform: translateY(-4px);
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            text-align: left;
+            margin: 22px 0 12px 2px;
+            color: #a0a0a5;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 3px solid var(--secondary-neon);
+            padding-left: 8px;
+        }
+
+        /* Link Buttons - Dioptimalkan untuk Sentuhan Jari di HP */
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--glass-border);
+            padding: 14px 18px;
+            border-radius: 14px;
+            color: #fff;
+            text-decoration: none;
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            text-align: left;
+        }
+
+        .link-btn span {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-right: 10px;
+        }
+
+        .link-btn i:first-child {
+            font-size: 1.15rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .link-btn:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: var(--secondary-neon);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 204, 0.15);
+        }
+
+        /* Form Chat Instan */
+        .msg-form {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .msg-form textarea {
+            width: 100%;
+            height: 85px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 12px;
+            color: #fff;
+            resize: none;
+            font-size: 0.95rem;
+            margin-bottom: 12px;
+            outline: none;
+        }
+
+        .msg-form textarea:focus {
+            border-color: var(--primary-neon);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(45deg, var(--primary-neon), #ff00a0);
+            color: #fff;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            box-shadow: 0 0 15px var(--primary-neon);
+        }
+
+        /* Admin Modal Dashboard & Form Input */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: #121218;
+            border: 1px solid var(--primary-neon);
+            border-radius: 16px;
+            width: 100%;
+            max-width: 400px;
+            padding: 22px;
+            box-shadow: 0 0 25px var(--primary-neon);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content h3 {
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 15px;
+            color: var(--primary-neon);
+            font-size: 1.15rem;
+        }
+
+        .modal-content label {
+            display: block;
+            text-align: left;
+            margin: 10px 0 4px;
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        .modal-content input, .modal-content textarea {
+            width: 100%;
+            background: #1a1a24;
+            border: 1px solid #333;
+            border-radius: 6px;
+            padding: 9px 12px;
+            color: #fff;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .modal-content input:focus, .modal-content textarea:focus {
+            border-color: var(--secondary-neon);
+        }
+
+        .modal-ops {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .modal-ops button {
+            flex: 1;
+            padding: 11px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .btn-save { background: var(--secondary-neon); color: #000; }
+        .btn-cancel { background: #333; color: #fff; }
+
+        /* Copyright footer */
+        .footer {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.3);
+            letter-spacing: 1px;
+        }
+
+        /* Responsive Fix untuk HP Sangat Kecil (Lebar di bawah 360px) */
+        @media (max-width: 350px) {
+            .container { padding: 25px 12px 20px 12px; }
+            h1 { font-size: 1.5rem; }
+            .link-btn { font-size: 0.95rem; padding: 12px 14px; }
+            .social-icons a { width: 38px; height: 38px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nebula-bg" id="nebula-bg-layer"></div>
+    <div class="stars-overlay"></div>
+    <canvas id="shooting-stars-canvas"></canvas>
+
+    <div class="container">
+        <button class="admin-trigger" onclick="openAdminPanel()" title="Sistem Manajemen Bio"><i class="fas fa-cog"></i></button>
+
+        <img src="kenzi.png" alt="Avatar Zay" class="profile-img" id="display-avatar">
+        <h1 id="display-name">ZAY</h1>
+        <div class="tagline" id="display-tagline">Content Creator & Web Dev</div>
+        <p class="bio-text" id="display-bio">Selamat datang! Saya menyediakan produk digital premium terlengkap berkualitas tinggi dan layanan jasa pembuatan website profesional/custom landing page siap pakai.</p>
+
+        <div class="social-icons">
+            <a href="https://instagram.com/mm_akbar_m" target="_blank" id="lnk-ig" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://tiktok.com/@zay_x_kenz" target="_blank" id="lnk-tt" title="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://wa.me/6281318440468" target="_blank" id="lnk-wa" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:zaydenkenz@gmail.com" target="_blank" id="lnk-mail" title="Email"><i class="far fa-envelope"></i></a>
+        </div>
+
+        <div class="section-title">Layanan, Jasa Pembuatan Website & produk digital</div>
+        <a href="https://portofoliozaycoding.netlify.app/" target="_blank" class="link-btn">
+            <span><i class="fas fa-code" style="color: var(--secondary-neon);"></i> Jasa Pembuatan Website</span>
+            <i class="fas fa-chevron-right"></i>
+        </a>
+        <a href="https://lynk.id/zaydendigital" target="_blank" class="link-btn">
+            <span><i class="fas fa-cubes" style="color: #ff9900;"></i> Beli Produk Digital Premium Terlengkap</span>
+            <i class="fas fa-chevron-right"></i>
+        </a>
+        <a href="https://clicky.id/payment/purchase/6a0063826daa0b43b11b1617?affiliate=6a005cbbf162bcd8787eef29" target="_blank" class="link-btn">
+            <span><i class="fas fa-book" style="color: #0e4877;"></i> Beli Produk Digital Ebook</span>
+            <i class="fas fa-chevron-right"></i>
+        </a>
+
+        <div class="section-title">Kirim Pesan Cepat Ke Owner</div>
+        <div class="msg-form">
+            <textarea id="client-message" placeholder="Tulis pesan, penawaran, atau pertanyaan Anda di sini..."></textarea>
+            <button class="submit-btn" onclick="sendMessageToOwner()">Kirim Via WhatsApp <i class="fab fa-whatsapp"></i></button>
+        </div>
+
+        <div class="footer">© 2026 ZAY CODING. ALL RIGHTS RESERVED.</div>
+    </div>
+
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <h3>🔒 Validasi Keamanan</h3>
+            <div id="auth-section">
+                <label>Masukkan Password Admin:</label>
+                <input type="password" id="admin-pass" placeholder="Password Default: ....">
+                <div class="modal-ops">
+                    <button class="btn-save" onclick="verifyAdmin()">Login</button>
+                    <button class="btn-cancel" onclick="closeAdminPanel()">Batal</button>
+                </div>
+            </div>
+
+            <div id="edit-section" style="display: none;">
+                <h3>⚙️ Pengaturan Profile & Bio</h3>
+                
+                <label>Nama Profile:</label>
+                <input type="text" id="edit-name">
+
+                <label>Tagline / Sub-title:</label>
+                <input type="text" id="edit-tagline">
+                
+                <label>Bio Deskripsi:</label>
+                <textarea id="edit-bio" style="height: 60px;"></textarea>
+
+                <label>URL Foto Profil (Opsional):</label>
+                <input type="text" id="edit-avatar" placeholder="https://url-gambar.com/foto.jpg">
+
+                <label>URL Background Nebula Baru:</label>
+                <input type="text" id="edit-bg" placeholder="Tempel link gambar Nebula baru (Canva/Google)">
+
+                <label>Ganti Password Baru (Opsional):</label>
+                <input type="text" id="edit-newpass" placeholder="Kosongkan jika tidak diganti">
+                
+                <div class="modal-ops">
+                    <button class="btn-save" onclick="saveChanges()">Simpan Permanen</button>
+                    <button class="btn-cancel" onclick="closeAdminPanel()">Selesai</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DEFAULT_PASS = "zay123";
+
+        window.onload = function() {
+            if(localStorage.getItem('zay_name')) document.getElementById('display-name').innerText = localStorage.getItem('zay_name');
+            if(localStorage.getItem('zay_tagline')) document.getElementById('display-tagline').innerText = localStorage.getItem('zay_tagline');
+            if(localStorage.getItem('zay_bio')) document.getElementById('display-bio').innerText = localStorage.getItem('zay_bio');
+            if(localStorage.getItem('zay_avatar')) document.getElementById('display-avatar').src = localStorage.getItem('zay_avatar');
+            
+            if(localStorage.getItem('zay_bg')) {
+                document.getElementById('nebula-bg-layer').style.backgroundImage = `linear-gradient(var(--bg-overlay), var(--bg-overlay)), url('${localStorage.getItem('zay_bg')}')`;
+            }
+            initShootingStars(); 
+        }
+
+        // Engine Bintang Jatuh - Dioptimalkan untuk Stabilitas Layar Sentuh Mobile
+        function initShootingStars() {
+            const canvas = document.getElementById('shooting-stars-canvas');
+            const ctx = canvas.getContext('2d');
+            let currentWidth = window.innerWidth;
+
+            function resizeCanvas() {
+                if (Math.abs(window.innerWidth - currentWidth) > 30 || canvas.width === 0) {
+                    canvas.width = window.innerWidth;
+                    canvas.height = window.innerHeight;
+                    currentWidth = window.innerWidth;
+                }
+            }
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+
+            class Star {
+                constructor() { this.reset(); }
+                reset() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * (canvas.height * 0.3) - 40;
+                    this.length = Math.random() * 70 + 35;
+                    this.speed = Math.random() * 6 + 5;   
+                    this.alpha = 1;                       
+                    this.fadeSpeed = Math.random() * 0.025 + 0.015;
+                }
+                update() {
+                    this.x += this.speed;
+                    this.y += this.speed;
+                    this.alpha -= this.fadeSpeed;
+                    if (this.alpha <= 0 || this.x > canvas.width || this.y > canvas.height) { this.reset(); }
+                }
+                draw() {
+                    ctx.save();
+                    ctx.globalAlpha = this.alpha;
+                    let gradient = ctx.createLinearGradient(this.x, this.y, this.x - this.length, this.y - this.length);
+                    gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+                    gradient.addColorStop(0.1, 'rgba(0, 255, 204, 0.5)'); 
+                    gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                    ctx.strokeStyle = gradient;
+                    ctx.lineWidth = 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(this.x, this.y);
+                    ctx.lineTo(this.x - this.length, this.y - this.length);
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            }
+
+            const starsArray = [new Star(), new Star()]; 
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                if(Math.random() < 0.006 && starsArray.length < 3) { starsArray.push(new Star()); }
+                starsArray.forEach(star => { star.update(); star.draw(); });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        function openAdminPanel() {
+            document.getElementById('adminModal').style.display = 'flex';
+            document.getElementById('auth-section').style.display = 'block';
+            document.getElementById('edit-section').style.display = 'none';
+            document.getElementById('admin-pass').value = '';
+        }
+
+        function closeAdminPanel() { document.getElementById('adminModal').style.display = 'none'; }
+
+        function verifyAdmin() {
+            const inputPass = document.getElementById('admin-pass').value;
+            const savedPass = localStorage.getItem('zay_password') || DEFAULT_PASS;
+            if(inputPass === savedPass) {
+                document.getElementById('auth-section').style.display = 'none';
+                document.getElementById('edit-section').style.display = 'block';
+                document.getElementById('edit-name').value = document.getElementById('display-name').innerText;
+                document.getElementById('edit-tagline').value = document.getElementById('display-tagline').innerText;
+                document.getElementById('edit-bio').value = document.getElementById('display-bio').innerText;
+                document.getElementById('edit-avatar').value = document.getElementById('display-avatar').src;
+                document.getElementById('edit-bg').value = localStorage.getItem('zay_bg') || '';
+            } else { alert('⚠️ Password Salah!'); }
+        }
+
+        function saveChanges() {
+            const newName = document.getElementById('edit-name').value;
+            const newTagline = document.getElementById('edit-tagline').value;
+            const newBio = document.getElementById('edit-bio').value;
+            const newAvatar = document.getElementById('edit-avatar').value;
+            const newBg = document.getElementById('edit-bg').value;
+            const newPass = document.getElementById('edit-newpass').value;
+
+            localStorage.setItem('zay_name', newName);
+            localStorage.setItem('zay_tagline', newTagline);
+            localStorage.setItem('zay_bio', newBio);
+            localStorage.setItem('zay_avatar', newAvatar);
+            
+            if(newBg.trim() !== "") {
+                localStorage.setItem('zay_bg', newBg);
+                document.getElementById('nebula-bg-layer').style.backgroundImage = `linear-gradient(var(--bg-overlay), var(--bg-overlay)), url('${newBg}')`;
+            }
+            if(newPass.trim() !== "") { localStorage.setItem('zay_password', newPass); }
+
+            document.getElementById('display-name').innerText = newName;
+            document.getElementById('display-tagline').innerText = newTagline;
+            document.getElementById('display-bio').innerText = newBio;
+            document.getElementById('display-avatar').src = newAvatar;
+
+            alert('✅ Perubahan Berhasil Disimpan!');
+            closeAdminPanel();
+        }
+
+        function sendMessageToOwner() {
+            const msgText = document.getElementById('client-message').value;
+            const waBaseLink = document.getElementById('lnk-wa').href;
+            if(msgText.trim() === "") { alert("Harap tulis isi pesan terlebih dahulu."); return; }
+            const encryptedMsg = encodeURIComponent(`*Pesan Instan Pengunjung Website Linktree:*\n\n"${msgText}"`);
+            window.open(`${waBaseLink}?text=${encryptedMsg}`, '_blank');
+        }
+    </script>
+</body>
+</html>
